@@ -232,3 +232,4 @@ h1{font-size:clamp(2.5rem,4.9vw,4.7rem)}h2{font-size:clamp(2rem,3.5vw,3.3rem)}h4
 .asc-h p{transition:opacity .4s}.asc.up .asc-h p{opacity:0}.logo-l{font-size:2.2rem}.asc-n{top:44%}}
 .asc-s::after{background:linear-gradient(90deg,#0b2f78,#1a50ac 26%,#5f93dc 40%,#fff 53%)}
 @media(max-width:900px){.asc-s::after{background:linear-gradient(#0a2c70,#2a62bd 20%,#fff 37%,#fff 56%,#1d4f9f 77%,#071F45 92%)}.asc-h{top:80px}.asc-h p{font-size:.95rem;line-height:1.4}}
+.obj3 .fr{margin:0;display:block}
