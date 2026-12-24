@@ -2,10 +2,12 @@
 import cv2,numpy as np,glob,os,sys
 from PIL import Image
 OUT='/home/claude/bsc/site/assets/img/photo/';IND={'technology','industrials','healthcare','consumer','real-estate-infrastructure','energy-climate','financial-services'}
-for f in os.listdir(OUT):
-    if f not in('share.jpg','hero.webp','hero-m.webp','glass.webp','glass-m.webp'): os.remove(OUT+f)
+for f in ([] if sys.argv[1:] else os.listdir(OUT)):
+    if f not in('share.jpg','hero.webp','hero-m.webp','film.webp'): os.remove(OUT+f)
 x=np.arange(256)/255.;C=np.clip(255*(x+.045*np.sin((x-.0)*2*np.pi)*-1+.0),0,255).astype(np.uint8)
+ONLY=sys.argv[1:]
 for f in sorted(glob.glob('/home/claude/media/X/*.jpg')):
+    if ONLY and os.path.basename(f)[:-4] not in ONLY: continue
     n=os.path.basename(f)[:-4];m=np.array(Image.open(f).convert('RGB'))[...,::-1];lab=cv2.cvtColor(m,cv2.COLOR_BGR2LAB)
     cl=cv2.createCLAHE(1.3,(6,6)).apply(lab[...,0]);lab[...,0]=cv2.LUT(cv2.addWeighted(lab[...,0],.6,cl,.4,0),C)
     for k in(1,2):lab[...,k]=cv2.LUT(lab[...,k],np.clip((np.arange(256)-128)*1.10+128,0,255).astype(np.uint8))
