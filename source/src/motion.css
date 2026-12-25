@@ -61,3 +61,6 @@ html:has(.tabs){scroll-padding-top:0}
 @media(max-width:900px){.sl .sc-in{min-height:0}.sl .wait .sc-t>*{translate:0 24px}.sl .wait .sc-p{clip-path:inset(100% 0 0 0)}}
 .phil::after{background:linear-gradient(rgba(4,16,40,.1),rgba(4,16,40,0) 28%,rgba(4,16,40,.5) 62%,rgba(4,16,40,.8))}.phil .wrap{text-shadow:0 1px 22px rgba(4,16,40,.45)}
 @media(max-width:600px){.phil p{padding-right:64px}}
+
+html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
+.asc-s{isolation:isolate}.film video,.asc-s canvas{backface-visibility:hidden}
