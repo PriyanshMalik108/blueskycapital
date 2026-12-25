@@ -15,7 +15,7 @@ h1{font-size:clamp(2.5rem,4.9vw,4.7rem)}h2{font-size:clamp(2rem,3.5vw,3.3rem)}h4
 .btn{border-radius:6px;min-height:56px;padding:.8em 1.7em}.btn.white{background:#fff;color:var(--ink)}.btn.white:hover{background:var(--sun)}
 .ic,.vbtn,#top,.soc a{border-radius:6px}.chips li{border-radius:4px}.tag{text-transform:none}
 .mg-i,.sr>div,.sr li a,.note,.spot,aside .stk>div,.abn a,.ok,.role,.fld input,.fld select,.fld textarea,.seg,.seg a,.nav .ni>a,.nav .ni>button,.skip,.pdfov-c{border-radius:8px}.seg a{border-radius:5px}
-.brand .logo{border-radius:3px}.cur .logo{border-radius:6px}
+.brand .logo{border-radius:3px}
 .fine{opacity:1;color:#4A5B74}.deep .fine{color:#B9CFE8}
 /* hero: the firm's own film */
 .hero{background:#1a2a44;height:100svh;min-height:680px;align-items:center}
