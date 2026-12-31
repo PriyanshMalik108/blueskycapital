@@ -72,7 +72,7 @@ export function globe(cv,dots){
   // great-circle routes, lifted off the surface
   const ARC=HUB.map(h=>{const dot=h.reduce((s,v,i)=>s+v*HOME[i],0),w=Math.acos(dot),a=[];for(let i=0;i<=60;i++){const t=i/60,s=Math.sin(w),k0=Math.sin((1-t)*w)/s,k1=Math.sin(t*w)/s,l=1+Math.sin(Math.PI*t)*(.10+.16*w/Math.PI);a.push([0,1,2].map(q=>(HOME[q]*k0+h[q]*k1)*l))}return a});
   let W,H,R,cx,cy,rot=-1.25,tilt=.34,vr=0,vt=0,drag=false,lx,ly,vis=true,raf=0,last=0,t0=performance.now();
-  const size=e=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(e&&Math.abs(r.width-W)<1&&Math.abs(r.height-H)<2)return false;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);const wide=W>900;R=wide?Math.min(H*.41,W*.25):Math.min(H*.27,W*.44);cx=wide?W*.735:W*.5;cy=wide?H*.52:H*.31};
+  const size=e=>{const r=cv.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);if(e&&Math.abs(r.width-W)<1&&Math.abs(r.height-H)<2)return false;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);const wide=W>900;const tx=cv.closest('section').querySelector('.ph-t'),T=tx?tx.getBoundingClientRect().top-r.top-22:H*.44;/* upright screens: the globe ends where the words begin */R=wide?Math.min(H*.41,W*.25):Math.min(T/2.2,W*.42);cx=wide?W*.735:W*.5;cy=wide?H*.52:T-R};
   const draw=t=>{const c=Math.cos(rot),s=Math.sin(rot),ct=Math.cos(tilt),st=Math.sin(tilt),pr=(x,y,z)=>{const X=x*c+z*s,Z=-x*s+z*c;return[cx+X*R,cy-(y*ct-Z*st)*R,y*st+Z*ct]};
     ctx.clearRect(0,0,W,H);
     let g=ctx.createRadialGradient(cx,cy,R*.9,cx,cy,R*1.45);g.addColorStop(0,"rgba(70,140,245,.34)");g.addColorStop(1,"rgba(70,140,245,0)");ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R*1.45,0,7);ctx.fill();
@@ -84,7 +84,7 @@ export function globe(cv,dots){
       const h=pr(...HUB[i]);if(h[2]>0){const q=u>1?(u-1)*4:0;if(q){ctx.strokeStyle=`rgba(255,212,138,${1-q})`;ctx.lineWidth=1.4;ctx.beginPath();ctx.arc(h[0],h[1],4+q*13,0,7);ctx.stroke()}ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(h[0],h[1],3.4,0,7);ctx.fill()}});
     const m=pr(...HOME);if(m[2]>0){const q=(t/1700)%1;ctx.strokeStyle=`rgba(237,185,94,${.9*(1-q)})`;ctx.lineWidth=1.8;ctx.beginPath();ctx.arc(m[0],m[1],6+q*20,0,7);ctx.stroke();ctx.fillStyle="#EDB95E";ctx.beginPath();ctx.arc(m[0],m[1],5.5,0,7);ctx.fill()}};
   const loop=n=>{raf=0;const dt=Math.min(48,n-last||16);last=n;if(!drag){vr+=((-.00011)-vr)*.025;vt*=.93;rot+=vr*dt;tilt+=vt*dt;tilt+=(.34-tilt)*.012}tilt=Math.max(-.5,Math.min(1,tilt));draw(n-t0);if(vis)raf=requestAnimationFrame(loop)};
-  size();addEventListener("resize",()=>{if(size(1)!==false)draw(reduce?2600:performance.now()-t0)});if(reduce){draw(2600);return}
+  size();document.fonts&&document.fonts.ready.then(()=>size());addEventListener("resize",()=>{if(size(1)!==false)draw(reduce?2600:performance.now()-t0)});if(reduce){draw(2600);return}
   const hit=e=>{const r=cv.getBoundingClientRect();return Math.hypot(e.clientX-r.left-cx,e.clientY-r.top-cy)<R*1.12},sec=cv.closest("section");
   sec.addEventListener("pointerdown",e=>{if(e.target.closest("a,button")||!hit(e))return;drag=true;lx=e.clientX;ly=e.clientY;vr=vt=0;sec.classList.add("grab");if(e.pointerType==="mouse")e.preventDefault()});
   addEventListener("pointermove",e=>{if(drag){const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;rot+=dx/R;vr=dx/R/16;if(e.pointerType==="mouse"){tilt+=dy/R;vt=dy/R/16}}else if(e.pointerType==="mouse"&&vis)sec.style.cursor=hit(e)?"grab":""});
