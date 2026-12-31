@@ -60,6 +60,7 @@ const asc=$('#ascent');if(asc){const c=$('canvas',asc),stg=$('.stage',asc),st=$(
  const kick=()=>{if(run&&!rf){last=performance.now();rf=requestAnimationFrame(loop)}};scr.push(kick);
  /* fetched and unpacked well before the section arrives; let go again when it is far away */
  near(asc,async v=>{if(v){if(!buf&&!kick.l){kick.l=1;try{buf=await whole()}catch(e){kick.l=0;return}}if(buf)inflate(buf).then(kick)}},'2600px');near(asc,v=>{if(!v&&buf)Z.forEach((b,i)=>{if(b){b.close();Z[i]=null}})},'5200px');
+ const fitH=()=>{const h=$('.asc-h',asc);st.style.setProperty('--sc',Math.round(h.offsetTop+h.offsetHeight+6)+'px')};fitH();addEventListener('resize',fitH);document.fonts&&document.fonts.ready.then(fitH);near(st,v=>tp.classList.toggle('hid',v),'-40% 0px');
  near(asc,v=>{if(v&&!run){run=true;sp=-1;pos();x=tr;kick()}else if(!v)run=false},'50px');addEventListener('resize',()=>{sp=-1;kick()});
  nb.forEach((b,i)=>b.addEventListener('click',()=>{const r=geo(asc),fr=80+(E-80)*((i+.55)/6),p=.42+(fr-84)/(E-84)*.52;glide(r.t+(r.h-geo(st).h)*Math.max(.425,p))}))}}
 
