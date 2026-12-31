@@ -19,6 +19,7 @@ const CONTACT = {
 const OFFICES = [
   {label:"Registered Office", city:"Mumbai", lines:["Office No. 306, Crescent Tower Premises","Co-Op Hsg Soc Ltd, Off New Link Road,","Near Morya House, Veera Desai Industrial Estate,","Andheri West, Mumbai - 400053, Maharashtra"]},
   {label:"Corporate Office", city:"New Delhi", lines:["Smile Chamber, 8/19 F/F, Karol Bagh,","Market Lane West, Extn Area, Karol Bagh,","Opp. Freelok Showroom, New Delhi 110005"]},
+  {label:"Hyderabad Office", city:"Hyderabad", lines:["Dr. Ganesh Residency, Flat No 201, 434,","Sagar Society, Sri Nagar Colony,","Kamalapuri Colony, Banjara Hills,","Hyderabad, Telangana 500073"]},
   {label:"Dubai Office", city:"Dubai", lines:["Office No. 2610, 26th Floor, The Burlington Tower,","Marasi Drive, Business Bay,","Dubai, United Arab Emirates"]}
 ];
 /* Form delivery: every website form (Contact, Discuss a Transaction, Channel Partner, Investor,
@@ -415,10 +416,10 @@ const PURPOSE={
 const HOME_LEADERS=["shakeel","adishesh","priyansh"];
 const LEADER_ROLE_OVERRIDE={istakhar:"Co-Founder & Strategic Partner"};
 const homeLeaders=()=>HOME_LEADERS?HOME_LEADERS.map(k=>{const m=TEAM.find(x=>x.k===k)||ADVISORS.find(x=>x.k===k);return m?{...m,group:"lead",role:LEADER_ROLE_OVERRIDE[k]||m.role}:null}).filter(Boolean):TEAM.filter(m=>m.group==="lead");
-const LEGAL_UPDATED="5 November 2026";
+const LEGAL_UPDATED="31 December 2026";
 const LEGAL={
  disclosures:["Disclosures","Regulatory positioning, risk statements and other important information about Bluesky Capital ACS.",[
-  ["About Bluesky Capital ACS","Bluesky Capital ACS (&ldquo;the firm&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is an Indian business advisory, consulting and transaction-support firm with its registered office at Office No. 306, Crescent Tower Premises Co-Op Hsg Soc Ltd, Off New Link Road, Near Morya House, Veera Desai Industrial Estate, Andheri West, Mumbai - 400053, Maharashtra, a corporate office in New Delhi and an office in Dubai, UAE. Global Alpha One is a brand of Bluesky Capital ACS."],
+  ["About Bluesky Capital ACS","Bluesky Capital ACS (&ldquo;the firm&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;) is an Indian business advisory, consulting and transaction-support firm with its registered office at Office No. 306, Crescent Tower Premises Co-Op Hsg Soc Ltd, Off New Link Road, Near Morya House, Veera Desai Industrial Estate, Andheri West, Mumbai - 400053, Maharashtra, a corporate office in New Delhi and offices in Hyderabad and Dubai, UAE. Global Alpha One is a brand of Bluesky Capital ACS."],
   ["Nature of services",DISCLAIMER],
   ["Regulatory status","Bluesky Capital ACS is not registered with the Securities and Exchange Board of India (SEBI) as a merchant banker, stock broker, investment adviser, research analyst, portfolio manager, registrar to an issue or any other intermediary, and does not represent itself as one. Where a transaction requires a SEBI-registered or otherwise authorised intermediary, that activity is undertaken by the intermediary appointed for the purpose. We work alongside such intermediaries and do not act in their place."],
   ["Market research","Market and company research prepared by the firm is analysis only. It is not investment research, a research report or a recommendation within the meaning of the SEBI (Research Analysts) Regulations, 2014, and it is not a recommendation to buy, sell or hold any security."],
@@ -433,7 +434,7 @@ const LEGAL={
  privacy:["Privacy Policy","How Bluesky Capital ACS collects, uses, shares and protects personal data received through this website.",[
   ["Who we are","This website is operated by Bluesky Capital ACS, with its registered office at Office No. 306, Crescent Tower Premises Co-Op Hsg Soc Ltd, Off New Link Road, Near Morya House, Veera Desai Industrial Estate, Andheri West, Mumbai - 400053, Maharashtra. For the purposes of the Digital Personal Data Protection Act, 2023 (&ldquo;DPDP Act&rdquo;), we are the Data Fiduciary for personal data submitted through this website. Contact: info@blueskycapitalacs.com."],
   ["Scope","This policy applies to personal data collected through this website, including its enquiry forms and downloads. Information shared in the course of a client engagement is governed by the terms of that engagement and applicable law."],
-  ["Information we collect","When you complete a form we collect the details you provide: your name, email address, company or organisation, country, the type of enquiry, any size or timeline you select, your message and, optionally, a telephone number. Our hosting provider may also record limited technical data, such as IP address, browser type and the pages requested, in standard server logs used for security and reliability."],
+  ["Information we collect","When you complete a form we collect the details you provide: your name, email address, company or organisation, country, the type of enquiry, any size or timeline you select, your message and, optionally, a telephone number. Expressions of interest also record the area of work you select. Our hosting and security provider, Cloudflare, may record limited technical data, such as IP address, browser type and the pages requested, for security and reliability, and gives us overall visit statistics that do not use cookies or identify individual visitors."],
   ["Information we do not request","We do not ask for identity documents, government identification numbers, bank or card details, passwords, or confidential or price-sensitive deal information through this website. Please do not submit such information."],
   ["Purpose and basis of use","We use your details only to respond to your enquiry, assess whether and how we can assist, communicate with you about it and maintain a record of the correspondence. We process this data on the basis of the consent you give when submitting a form and, where applicable, for legitimate uses permitted by law. We do not sell personal data or use it for unrelated marketing."],
   ["How your information is shared","Form submissions are delivered to our inbox through FormSubmit, a third-party form-delivery service, and are stored in our email system. Your details may be shared with our advisers, registered intermediaries or other professionals only where needed to respond to your enquiry and, where appropriate, with your consent. We may also disclose information where required by law, regulation or a lawful order of a court or authority."],
@@ -446,12 +447,12 @@ const LEGAL={
   ["Changes to this policy","We may update this policy from time to time. The latest version will always be available on this page with its date of last update."]]],
  cookies:["Cookie Policy","How this website uses cookies and similar technologies.",[
   ["What cookies are","Cookies are small text files placed on your device by a website. Similar technologies, such as local storage, store information in your browser."],
-  ["Our use of cookies","This website does not set advertising, profiling or analytics cookies, and it does not use third-party tracking tools. Fonts, images and the background video are served from our own hosting, so loading the website does not send your data to font, video or advertising providers."],
-  ["Strictly necessary technologies","Our hosting provider may use strictly necessary cookies or similar technologies for security, load balancing and protection against misuse. These are required for the website to function and do not identify you for marketing purposes."],
-  ["Forms and downloads","When you submit an enquiry form, the details you enter are sent to our form-delivery provider so that they can be emailed to us. Brochure and information PDFs are generated in your own browser and are not tracked."],
+  ["Our use of cookies","This website does not set advertising, profiling or analytics cookies. Visits are measured with Cloudflare Web Analytics, a service from our hosting and security provider that counts page views and loading speed without cookies and without building visitor profiles. Fonts, images and background videos are served from our own hosting, so loading the website does not send your data to font, video or advertising providers."],
+  ["Strictly necessary technologies","Our hosting provider may use strictly necessary cookies or similar technologies for security, load balancing and protection against misuse. These are required for the website to function and do not identify you for marketing purposes. The website also keeps one temporary marker in your browser&rsquo;s session storage so that moving between pages is smooth. It contains no personal information and is removed when the next page opens."],
+  ["Forms and downloads","When you submit an enquiry form, the details you enter are sent to our form-delivery provider, FormSubmit, so that they can be emailed to us. Brochure and information PDFs are generated in your own browser and are not tracked."],
   ["Third-party websites","Links to external websites, such as LinkedIn, are provided for convenience. When you follow them, those websites may set their own cookies under their own policies, which we do not control."],
   ["Managing cookies","You can block or delete cookies through your browser settings. Blocking strictly necessary cookies may affect how the website works."],
-  ["Changes","If we introduce analytics or other non-essential cookies in future, we will update this policy and, where required, ask for your consent before they are used."]]],
+  ["Changes","If we introduce analytics cookies or other non-essential cookies in future, we will update this policy and, where required, ask for your consent before they are used."]]],
  terms:["Terms of Use","The terms on which this website is made available.",[
   ["Acceptance","By accessing or using this website you agree to these Terms of Use and to our Privacy Policy, Cookie Policy and Disclosures. If you do not agree, please do not use the website."],
   ["About the website","This website is operated by Bluesky Capital ACS, Office No. 306, Crescent Tower Premises Co-Op Hsg Soc Ltd, Off New Link Road, Near Morya House, Veera Desai Industrial Estate, Andheri West, Mumbai - 400053, Maharashtra. It provides general information about the firm and its services."],
@@ -469,7 +470,7 @@ const LEGAL={
  accessibility:["Accessibility Statement","Our commitment to making this website usable by as many people as possible.",[
   ["Our commitment","We aim for this website to meet the Web Content Accessibility Guidelines (WCAG) 2.2 at Level AA and to be usable on desktop, tablet and mobile devices."],
   ["Measures we take","Keyboard-accessible navigation with visible focus indicators; a &ldquo;skip to content&rdquo; link; semantic headings and landmarks; descriptive text for images; form fields with labels and clear error messages; sufficient colour contrast; and layouts that adapt to screen size and browser zoom."],
-  ["Motion and media","The home page background video is decorative, plays without sound and can be paused. Visitors who choose reduced motion in their device settings see a still image, and non-essential animation is switched off."],
+  ["Motion and media","Background videos are decorative, play without sound and can be paused. Visitors who choose reduced motion in their device settings see still images, and non-essential animation and smooth scrolling are switched off."],
   ["Downloadable documents","The brochure and complete-information PDFs are generated as text-based documents so that they can be read by assistive technology and searched."],
   ["Known limitations","Some decorative visual effects and third-party pages linked from this website may not fully meet these standards. We review the website regularly and work to improve accessibility."],
   ["Feedback","If you experience any difficulty using this website, or need information in a different format, please email info@blueskycapitalacs.com and we will do our best to help."]]]
@@ -629,7 +630,7 @@ const PDFX=(()=>{
     const lw=logo(M,13,26);d.setDrawColor(255,255,255);d.setLineWidth(.2);d.rect(M,13,26,26,"S");T("CAPITAL MARKETS  -  STRATEGIC ADVISORY",M+lw+5,24.6,{size:6.6,style:"bold",color:C.soft,cs:.75});
     let y=58;eyebrow(kind,M,y,C.gold2);y+=8;y+=rich("We don&rsquo;t just help build businesses. <em>We help build empires.</em>",M,y,175,{size:31,f:1.06,color:C.white,em:C.haze})+6;
     T(SITE.tagline,M,y,{fam:"times",style:"italic",size:13,color:C.gold2});hline([90,120,160],M,W-M,H-24,.3);
-    T("Mumbai   |   New Delhi   |   Dubai",M,H-19.5,{size:7.6,style:"bold",color:C.white,cs:.3});T(CONTACT.email+"   |   "+CONTACT.phones.join("   |   "),W-M,H-19.5,{size:7.6,color:C.soft,align:"right"});
+    T("Mumbai   |   New Delhi   |   Hyderabad   |   Dubai",M,H-19.5,{size:7.6,style:"bold",color:C.white,cs:.3});T(CONTACT.email+"   |   "+CONTACT.phones.join("   |   "),W-M,H-19.5,{size:7.6,color:C.soft,align:"right"});
     T(today(),M,H-13.5,{size:6.8,color:C.soft2})}
 
   function divider(no,title,desc,items){slide("dark");T(pad(no),M,34,{fam:"times",size:64,color:C.gold2});const y=64;eyebrow("Section "+pad(no),M,y,C.gold2);
@@ -686,7 +687,7 @@ const PDFX=(()=>{
   const governance=()=>fitted(governance_);
   function governance_(){const F=Flow(twoCol("Governance","Clear Standards. <em>Responsible Engagement.</em>","light"));F.label("Regulatory positioning");F.para(DISCLAIMER);
     F.para("Bluesky Capital ACS is not a merchant banker, stock broker, investment adviser, portfolio manager or other SEBI-registered intermediary, and does not represent itself as one. Where a transaction requires such an intermediary, it is undertaken by the entity appointed for that purpose.");
-    F.label("Standards");F.rows([["Engagement terms","Each mandate is governed by written terms setting out scope, responsibilities and limitations."],["Conflicts of interest","Potential conflicts are identified and addressed before a mandate is accepted."],["Confidentiality","Client information is used only for the purpose of the engagement and shared on a need-to-know basis."],["Registered office","Office No. 306, Crescent Tower Premises Co-Op Hsg Soc Ltd, Off New Link Road, Near Morya House, Veera Desai Industrial Estate, Andheri West, Mumbai - 400053, Maharashtra. Corporate office in New Delhi and an office in Dubai, UAE."]])}
+    F.label("Standards");F.rows([["Engagement terms","Each mandate is governed by written terms setting out scope, responsibilities and limitations."],["Conflicts of interest","Potential conflicts are identified and addressed before a mandate is accepted."],["Confidentiality","Client information is used only for the purpose of the engagement and shared on a need-to-know basis."],["Registered office","Office No. 306, Crescent Tower Premises Co-Op Hsg Soc Ltd, Off New Link Road, Near Morya House, Veera Desai Industrial Estate, Andheri West, Mumbai - 400053, Maharashtra. Corporate office in New Delhi and offices in Hyderabad and Dubai, UAE."]])}
 
   /* draw a centred row of profile cards; returns the card height */
   async function peopleRow(P,top,maxW,tagFn){const n=P.length,g=6,w=Math.min(maxW,(W-2*M-(n-1)*g)/n),x0=M+(W-2*M-(n*w+(n-1)*g))/2,ph=w;
@@ -803,8 +804,8 @@ const PDFX=(()=>{
   function contact(){slide("dark");const top=head("Contact","Start a Strategic <em>Conversation.</em>");const g=8,w=(W-2*M-2*g)/3;
     [["Email",[CONTACT.email],"mailto:"+CONTACT.email],["Telephone",CONTACT.phones,"tel:"+(CONTACT.phones[0]||"").replace(/[^+\d]/g,"")],["LinkedIn",["linkedin.com/company/blue-sky-capital-acs"],COMPANY_LINKEDIN]].forEach(([l,v,u],i)=>{const x=M+i*(w+g);
       T(l.toUpperCase(),x,top,{size:6.8,style:"bold",color:C.gold2,cs:.4});v.forEach((t,j)=>{T(t,x,top+5+j*5.2,{size:9.4,color:C.white});try{d.link(x,top+5+j*5.2,w,5,{url:u})}catch(e){}})});
-    let y=top+22;hline(C.dline,M,W-M,y);y+=6;OFFICES.forEach((o,i)=>{const x=M+i*(w+g);T(o.label.toUpperCase(),x,y,{size:6.8,style:"bold",color:C.gold2,cs:.4});T(o.city,x,y+5,{fam:"times",size:14,color:C.white});
-      lines(o.lines.map(clean),x,y+12.5,7.8,C.soft2,{f:1.42})});y+=36;const dl=wrap(DISCLAIMER,W-2*M-12,7.6);const h=dl.length*LH(7.6,1.42)+11;
+    let y=top+22;hline(C.dline,M,W-M,y);y+=6;const ow=(W-2*M-3*5)/4;OFFICES.forEach((o,i)=>{const x=M+i*(ow+5);T(o.label.toUpperCase(),x,y,{size:6.8,style:"bold",color:C.gold2,cs:.4});T(o.city,x,y+5,{fam:"times",size:14,color:C.white});
+      lines(o.lines.map(clean),x,y+12.5,7.1,C.soft2,{f:1.5})});y+=36;const dl=wrap(DISCLAIMER,W-2*M-12,7.6);const h=dl.length*LH(7.6,1.42)+11;
     rrect(C.dcard,M,y,W-2*M,h,2.4,C.dline);T("DISCLAIMER",M+6,y+4,{size:6.6,style:"bold",color:C.gold2,cs:.4});lines(dl,M+6,y+8.4,7.6,C.soft2,{f:1.42})}
 
   const legalPages=()=>fitted(legalPages_);

@@ -64,3 +64,5 @@ html:has(.tabs){scroll-padding-top:0}
 
 html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:clip}
 .asc-s{isolation:isolate}.film video,.asc-s canvas{backface-visibility:hidden}
+.f-o{grid-template-columns:repeat(4,1fr)}@media(max-width:1180px){.f-o{grid-template-columns:repeat(2,1fr)}}@media(max-width:800px){.f-o{grid-template-columns:1fr}}
+.f-o p{max-width:34ch;text-wrap:pretty}
