@@ -18,7 +18,7 @@ const im=(n,alt='',o={})=>`<img src="assets/img/photo/${n}-m.webp" srcset="asset
 const btn=(t,h,c='')=>`<a class="btn ${c}" href="${h}">${t}${ARR}</a>`;
 const lk=(t,h)=>`<a class="lk" href="${h}">${t}${ARR}</a>`;
 const dls=(c='')=>`<div class="dls ${c}"><button type="button" class="dl" data-pdf="brochure">${DL}Download Brochure (PDF)</button><button type="button" class="dl" data-pdf="complete">${DL}Download Complete Info (PDF)</button></div>`;
-const film=(n,poster,cls='')=>`<div class="film ${cls}"><video muted loop playsinline preload="none" poster="${poster}" data-src="assets/video/${n}-1080.mp4" data-src-s="assets/video/${n}-720.mp4" aria-hidden="true" tabindex="-1"></video></div>`;
+const film=(n,poster,cls='')=>`<div class="film ${cls}"><picture><source media="(max-aspect-ratio:4/5)" srcset="assets/img/photo/v-${n}-m.webp"><img src="assets/img/photo/v-${n}.webp" alt="" ${n==='abovesky'?'loading="lazy"':'fetchpriority="high"'} decoding="async"></picture><video muted loop playsinline preload="none" data-src="assets/video/${n}-hd.mp4" data-src-s="assets/video/${n}-m.mp4" aria-hidden="true" tabindex="-1"></video></div>`;
 const vbtn=`<button class="vbtn" type="button" aria-label="Pause background video">${PAUSE}</button>`;
 const head=(h,p='',c='')=>`<header class="hd ${c}"><h2>${e_(h)}</h2>${p?`<p>${p}</p>`:''}</header>`;
 
