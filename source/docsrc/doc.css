@@ -23,3 +23,4 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:t
 .fine{font-size:8.6pt;line-height:1.45;color:var(--mut)}.nv .fine,.el .fine,.w .fine{color:#C3D6EE}
 .tight li{margin-bottom:1.15mm!important}
 h1,h2,h3,h4,.fi{overflow-wrap:break-word}
+p,li{text-wrap:pretty}h3{text-wrap:balance}.a>p[style*='17pt/1.25']{text-wrap:balance}
