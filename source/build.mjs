@@ -17,7 +17,7 @@ const LOGO='<img class="logo" src="assets/img/brand/logo.webp" alt="Bluesky Capi
 const im=(n,alt='',o={})=>`<img src="assets/img/photo/${n}-m.webp" srcset="assets/img/photo/${n}-m.webp 900w, assets/img/photo/${n}.webp 1800w" sizes="${o.sizes||'(max-width:800px) 100vw, 60vw'}" alt="${esc(alt)}" ${o.eager?'fetchpriority="high"':'loading="lazy"'} decoding="async"${o.pos?` style="object-position:${o.pos}"`:''}>`;
 const btn=(t,h,c='')=>`<a class="btn ${c}" href="${h}">${t}${ARR}</a>`;
 const lk=(t,h)=>`<a class="lk" href="${h}">${t}${ARR}</a>`;
-const dls=(c='')=>`<div class="dls ${c}"><button type="button" class="dl" data-pdf="brochure">${DL}Download Brochure (PDF)</button><button type="button" class="dl" data-pdf="complete">${DL}Download Complete Info (PDF)</button></div>`;
+const dls=(c='')=>`<div class="dls ${c}"><a class="dl" href="assets/pdf/Bluesky-Capital-ACS-Brochure.pdf?v=${hsh('assets/pdf/Bluesky-Capital-ACS-Brochure.pdf')}" download="Bluesky-Capital-ACS-Brochure.pdf">${DL}Download Brochure (PDF)</a><a class="dl" href="assets/pdf/Bluesky-Capital-ACS-Company-Profile.pdf?v=${hsh('assets/pdf/Bluesky-Capital-ACS-Company-Profile.pdf')}" download="Bluesky-Capital-ACS-Company-Profile.pdf">${DL}Download Company Profile (PDF)</a></div>`;
 const film=(n,poster,cls='')=>`<div class="film ${cls}"><picture><source media="(max-aspect-ratio:4/5)" srcset="assets/img/photo/v-${n}-m.webp"><img src="assets/img/photo/v-${n}.webp" alt="" ${n==='abovesky'?'loading="lazy"':'fetchpriority="high"'} decoding="async"></picture><video muted loop playsinline preload="none" data-src="assets/video/${n}-hd.mp4" data-src-s="assets/video/${n}-m.mp4" aria-hidden="true" tabindex="-1"></video></div>`;
 const vbtn=`<button class="vbtn" type="button" aria-label="Pause background video">${PAUSE}</button>`;
 const head=(h,p='',c='')=>`<header class="hd ${c}"><h2>${e_(h)}</h2>${p?`<p>${p}</p>`:''}</header>`;
@@ -179,7 +179,7 @@ const legal=k=>{const [t,sub,items]=LEGAL[k];return hero({cls:'lg',c:[[t]],h:t,p
 /* ---------- write ---------- */
 fs.mkdirSync(OUT+'/assets/js',{recursive:true});fs.writeFileSync(OUT+'/assets/css/site.css',['base','v2','motion'].map(f=>fs.readFileSync(`src/${f}.css`,'utf8')).join('\n'));fs.copyFileSync('src/anim.js',OUT+'/assets/js/anim.js');
 const hsh=f=>crypto.createHash('md5').update(fs.readFileSync(path.join(OUT,f))).digest('hex').slice(0,8);
-fs.writeFileSync(OUT+'/assets/js/site.js',fs.readFileSync('src/site.js','utf8').replace('/*P*/',hsh('assets/js/pdf.js')).replace('/*A*/',hsh('assets/js/anim.js')).replace(/\/\*T\*\/\{\}/,()=>fs.readFileSync('src/tower.json','utf8').trim()));
+fs.writeFileSync(OUT+'/assets/js/site.js',fs.readFileSync('src/site.js','utf8').replace('/*A*/',hsh('assets/js/anim.js')).replace(/\/\*T\*\/\{\}/,()=>fs.readFileSync('src/tower.json','utf8').trim()));
 const PAGES=[];const add=(file,sec,title,desc,body,dark=true,cls='')=>PAGES.push({file,sec,title,desc:strip(e_(desc)),body,dark,cls});
 const NM='Bluesky Capital ACS';
 add('index','home',`${NM} | Think Beyond Capital. Build Beyond Business.`,'Bluesky Capital ACS is an Indian business advisory and transaction support firm: IPOs, FPOs, rights and preferential issues, private placements, M&amp;A, private capital, unlisted securities, debentures, bonds, preference shares, valuation and research.',home(),true,'home');
