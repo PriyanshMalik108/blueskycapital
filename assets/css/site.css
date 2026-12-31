@@ -334,3 +334,4 @@ html.lenis,html.lenis body{height:auto}html.lenis{scroll-behavior:auto!important
 .fld select{appearance:none;-webkit-appearance:none;padding-right:44px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8' fill='none' stroke='%230B5CD5' stroke-width='1.8'%3E%3Cpath d='m1 1.500 5 5 5-5'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;background-size:12px 8px;text-overflow:ellipsis}
 .zz,.zz *,.zz::before,.zz::after{animation-play-state:paused!important}
 .seg a{display:grid;place-items:center;text-align:center;white-space:nowrap}@media(max-width:420px){.seg a{font-size:.9rem;padding-inline:10px}}
+.wc::after{inset:-1px}.wc{clip-path:inset(0 round var(--r))}
