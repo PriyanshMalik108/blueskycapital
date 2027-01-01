@@ -19,11 +19,18 @@ document.addEventListener('click',e=>{const a=e.target.closest('a[href]');if(!a|
 const pre=new Set();document.addEventListener('pointerover',e=>{const a=e.target.closest&&e.target.closest('a[href$=".html"]');if(a&&a.origin===location.origin&&!pre.has(a.href)){pre.add(a.href);const l=document.createElement('link');l.rel='prefetch';l.href=a.href;document.head.append(l)}},{passive:true});
 /* header and menus */
 const hdr=$('#hdr'),mgs=$$('.nav button');let ly=scrollY,py=scrollY;
-const shut=x=>{mgs.forEach(b=>{if(b!==x){b.setAttribute('aria-expanded','false');b.nextElementSibling.classList.remove('open')}});if(!x)hdr.classList.remove('open')};
-mgs.forEach(b=>{const p=b.nextElementSibling,ni=b.parentElement;let t;const open=()=>{clearTimeout(t);shut(b);b.setAttribute('aria-expanded','true');p.classList.add('open');hdr.classList.add('open')};
- b.addEventListener('click',()=>{b.getAttribute('aria-expanded')==='true'&&!b.dataset.h?shut():open();delete b.dataset.h});
- ni.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){b.dataset.h=1;t=setTimeout(open,90)}});ni.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){delete b.dataset.h;clearTimeout(t);t=setTimeout(()=>{if(b.getAttribute('aria-expanded')==='true')shut()},180)}});
+/* Hover opens a menu, a click keeps it open. It stays while the mouse is anywhere on the header or the panel, and closes only once the mouse has left both. */
+let pin=null,now=null,tin=0,tout=0,pinAt=0;
+const shut=x=>{mgs.forEach(b=>{if(b!==x){b.setAttribute('aria-expanded','false');b.nextElementSibling.classList.remove('open')}});if(!x){clearTimeout(tin);clearTimeout(tout);pin=now=null;hdr.classList.remove('open')}};
+const openM=b=>{clearTimeout(tin);clearTimeout(tout);shut(b);now=b;b.setAttribute('aria-expanded','true');b.nextElementSibling.classList.add('open');hdr.classList.add('open')};
+mgs.forEach(b=>{const ni=b.parentElement;
+ b.addEventListener('click',()=>{const t=performance.now();if(pin===b){if(t-pinAt>400)shut();return}openM(b);pin=b;pinAt=t});
+ b.addEventListener('pointerenter',e=>{if(e.pointerType!=='mouse')return;clearTimeout(tin);if(now!==b&&!pin)tin=setTimeout(()=>openM(b),now?260:90)});
+ b.addEventListener('pointerleave',()=>clearTimeout(tin));
+ b.nextElementSibling.addEventListener('click',e=>{if(e.target.closest('a'))shut()});
  ni.addEventListener('focusout',e=>{if(e.relatedTarget&&!ni.contains(e.relatedTarget))shut()})});
+hdr.addEventListener('pointerenter',()=>clearTimeout(tout));
+hdr.addEventListener('pointerleave',e=>{if(e.pointerType!=='mouse'||!now)return;clearTimeout(tin);clearTimeout(tout);const go=()=>{if(hdr.matches(':hover'))return;shut()};tout=setTimeout(go,pin?600:420)});
 document.addEventListener('click',e=>{if(!e.target.closest('.nav'))shut()});
 const mm=$('#mm'),bg=$('.burger');const menu=o=>{mm.hidden=!o;bg.setAttribute('aria-expanded',o);hold(o);(o?$('.mm-x'):bg).focus()};bg.addEventListener('click',()=>menu(true));$('.mm-x').addEventListener('click',()=>menu(false));
 const trap=(box,e)=>{if(e.key!=='Tab')return;const f=$$('a[href],button,input,summary',box).filter(x=>x.offsetParent);if(!f.length)return;if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f.at(-1).focus()}else if(!e.shiftKey&&document.activeElement===f.at(-1)){e.preventDefault();f[0].focus()}};mm.addEventListener('keydown',e=>trap(mm,e));
@@ -134,4 +141,31 @@ const yr=$('#yr');if(yr)yr.textContent=Math.max(+yr.textContent,new Date().getFu
 /* moving backgrounds rest while they are out of sight */
 if('IntersectionObserver'in window){const o=new IntersectionObserver(e=>e.forEach(x=>x.target.classList.toggle('zz',!x.isIntersecting)),{rootMargin:'120px'});$$('.asc,.tkr,.cta,.ph').forEach(e=>o.observe(e))}
 onS();
+/* the cursor: a dot exactly where the mouse is, and a ring that follows and frames whatever can be clicked. Mouse and trackpad only. */
+if(matchMedia('(any-hover:hover) and (any-pointer:fine)').matches){
+ const m=document.createElement('div');m.className='mc';m.setAttribute('aria-hidden','true');m.innerHTML='<div class="mc-r"><span></span></div><div class="mc-d"></div>';document.body.append(m);
+ const r=m.firstChild,d=m.lastChild,lb=r.firstChild;let x=0,y=0,on=0,f=0,el=null,mode='',down=0;const c={x:0,y:0,w:36,h:36,r:18};
+ const TXT='input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),textarea,select',HIT='a[href],button,summary,[role=tab],label,input[type=checkbox],input[type=radio]';
+ const pick=t=>{if(!t||!t.closest)return;const txt=t.closest(TXT);let e=txt||t.closest(HIT),k='';
+  if(txt)k='text';else if(e){const b=e.getBoundingClientRect();k=e.matches('a')&&b.width>200&&b.height>150||e.matches('.srows a,.mos>a,.wc')?'view':b.width<=560&&b.height<=120?'frame':'big'}
+  else if(t.closest('#global-alpha-one')&&t.closest('#global-alpha-one').style.cursor==='grab'){k='drag';e=null}
+  else if(t.closest('h1,h2,h3,blockquote,.h1')){k='read';e=null}
+  if(k!==mode||e!==el){mode=k;el=e;m.dataset.m=k;if(k==='view'||k==='drag')lb.textContent=k==='view'?'View':'Drag';go()}};
+ const step=()=>{f=0;let T={x,y,w:36,h:36,r:18};
+  if(el&&!el.isConnected){el=null;mode='';m.dataset.m=''}
+  if(mode==='frame'){const b=el.getBoundingClientRect(),p=b.height<30?6:4;T={x:b.left+b.width/2+(x-b.left-b.width/2)*.06,y:b.top+b.height/2+(y-b.top-b.height/2)*.06,w:b.width+p*2,h:b.height+p*2,r:Math.min(14,(b.height+p*2)/2)}}
+  else if(mode==='view'||mode==='drag')T.w=T.h=78,T.r=39;else if(mode==='big')T.w=T.h=56,T.r=28;else if(mode==='read')T.w=T.h=62,T.r=31;
+  if(down&&mode!=='frame'){T.w*=.78;T.h*=.78}
+  const k=calm?1:.24;let move=0;for(const q in c){const v=T[q]-c[q];c[q]=Math.abs(v)<.12?T[q]:c[q]+v*k;move+=Math.abs(v)}
+  r.style.transform=`translate3d(${c.x-c.w/2}px,${c.y-c.h/2}px,0)`;r.style.width=c.w+'px';r.style.height=c.h+'px';r.style.borderRadius=c.r+'px';
+  if(move>.3)go()};
+ const go=()=>{if(!f&&on)f=requestAnimationFrame(step)};
+ const show=v=>{if(v===on)return;on=v;H.classList.toggle('mc-on',!!v);if(v){c.x=x;c.y=y;go()}};
+ addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'){show(0);return}x=e.clientX;y=e.clientY;d.style.transform=`translate3d(${x}px,${y}px,0)`;show(1);pick(e.target);go()},{passive:true,capture:true});
+ addEventListener('pointerover',e=>{if(on&&e.pointerType==='mouse')pick(e.target)},{passive:true,capture:true});
+ addEventListener('scroll',go,{passive:true,capture:true});
+ addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'){show(0);return}down=1;go();if(!calm&&mode!=='text'){const w=document.createElement('i');w.style.left=x+'px';w.style.top=y+'px';m.append(w);w.addEventListener('animationend',()=>w.remove())}},{passive:true,capture:true});
+ addEventListener('pointerup',()=>{down=0;go()},{passive:true,capture:true});
+ H.addEventListener('mouseleave',()=>show(0));addEventListener('blur',()=>{down=0});
+}
 })();
