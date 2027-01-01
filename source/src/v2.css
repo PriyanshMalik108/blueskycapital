@@ -145,3 +145,17 @@ h1{font-size:clamp(2.5rem,4.9vw,4.7rem)}h2{font-size:clamp(2rem,3.5vw,3.3rem)}h4
 /* people on tablets: one advisor per row, team's second row centred */
 @media(min-width:601px) and (max-width:1359px){.advs{gap:20px}.adv{grid-template-columns:clamp(150px,20vw,230px) 1fr;gap:28px clamp(24px,3.4vw,44px);background:#fff;border-radius:var(--r);padding:clamp(22px,2.6vw,32px);box-shadow:0 0 0 1px var(--ln)}}
 @media(min-width:601px) and (max-width:1199px){.team.n5{grid-template-columns:repeat(6,1fr)}.team.n5>*{grid-column:span 2}.team.n5>:nth-child(4){grid-column:2/span 2}}
+/* menu panel: no dead strip between the button and the panel, and it never runs off a short screen */
+.mg{max-height:calc(100vh - 84px);overflow-y:auto;overscroll-behavior:contain}
+/* cursor */
+.mc{position:fixed;inset:0;z-index:600;pointer-events:none;overflow:hidden;contain:strict;opacity:0;transition:opacity .2s}.mc-on .mc{opacity:1}
+.mc-d{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 1.5px #071F45,0 0 0 2.5px rgba(255,255,255,.75);will-change:transform}
+.mc-r{position:absolute;left:0;top:0;width:36px;height:36px;border:2px solid var(--sun);box-shadow:0 0 0 1px rgba(7,31,69,.5),inset 0 0 0 1px rgba(7,31,69,.22);display:grid;place-items:center;will-change:transform,width,height;transition:background-color .25s,border-color .25s,opacity .2s}
+.mc-r span{font:600 .9rem/1 HG,sans-serif;color:#071F45;opacity:0;transition:opacity .15s}
+.mc[data-m=frame] .mc-r,.mc[data-m=big] .mc-r,.mc[data-m=read] .mc-r{background:rgba(237,185,94,.16)}
+.mc[data-m=view] .mc-r,.mc[data-m=drag] .mc-r{background:var(--sun)}.mc[data-m=view] span,.mc[data-m=drag] span{opacity:1}.mc[data-m=view] .mc-d,.mc[data-m=drag] .mc-d,.mc[data-m=text] .mc-d,.mc[data-m=text] .mc-r{opacity:0}
+.mc>i{position:absolute;width:16px;height:16px;margin:-8px;border:2px solid var(--sun);border-radius:50%;animation:mcr .55s ease-out forwards}@keyframes mcr{to{transform:scale(4.6);opacity:0}}
+html.mc-on,html.mc-on *,html.mc-on #global-alpha-one.grab,html.mc-on #global-alpha-one.grab *{cursor:none!important}
+html.mc-on :is(input:not([type=checkbox]):not([type=radio]):not([type=submit]):not([type=button]),textarea){cursor:text!important}html.mc-on select{cursor:pointer!important}
+@media print{.mc{display:none}}
+.mc[data-m=frame] .mc-d{background:#071F45;box-shadow:0 0 0 1.5px #fff,0 0 0 2.5px rgba(7,31,69,.35)}
